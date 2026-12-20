@@ -1,0 +1,69 @@
+⚙️ Installation & Compilation
+
+    Install the ESP32 by Espressif Systems (version 3.x) core in the Arduino IDE.︎
+    Select board: "ESP32C3 Dev Module".
+    Set "USB CDC On Boot" = Enabled (in the Tools menu).‭
+    Open DCF77_ESP32C3.ino,︄ compile, and upload.
+    Open the Serial Monitor at 115200 baud with the line ending set to Newline (NL).
+
+💻 Serial Commands
+Command
+	
+Description
+set_time=DD-MM-YYYY,HH:MM
+	
+Set date/time and start continuous generation (e.g., set_time=20-12-2026,14:30). Disables custom frames.
+status
+	
+Show current simulated time and state.
+frame=<59 bits>
+	
+Transmit a custom 59-bit frame in an infinite loop. Spaces are automatically ignored.
+stop
+	
+Pause transmission (carrier OFF).
+start
+	
+Resume transmission.
+log=on / log=off
+	
+Enable or disable the serial frame log.
+help
+	
+Show the command list.
+Example Usage & Log Output
+
+text
+> set_time=20-12-2026,14:30
+✅ Time set: 20-12-2026 14:30
+📡 FRAME: 2026-12-20 Sun 14:31 (CET)
+   | 000000000000000001001010000010100100000001111010010110010010
+   | 000000000011111111112222222222333333333344444444445555555555
+   | 012345678901234567890123456789012345678901234567890123456789
+
+> frame=000000000000000000101010101010101010101010101010101010101010101
+🔁 CUSTOM FRAME:
+   | 000000000000000000101010101010101010101010101010101010101010101
+   | 000000000011111111112222222222333333333344444444445555555555
+   | 012345678901234567890123456789012345678901234567890123456789
+✅ Custom frame activated in loop.
+
+🧪 Coupling Notes
+
+    Position the transmitter coil parallel to the receiver's ferrite rod.⁢
+    The optimal distance for reliable coupling is between 1 and 5 cm.︇
+    This is not a long-range RF transmitter.⁮ It is strictly designed for bench testing via inductive coupling.⁠
+
+
+
+📚 References
+
+    PTB DCF77 Time Code Specification
+    Arduino ESP32 LEDC API
+
+🤝 Credits & Collaboration
+This project was developed in close collaboration between the author (hardware design with BC237,‎ real-device testing, and development direction) and Qwen (C++/Arduino coding, optimization, DCF77 state machine logic,‬ and input validation).‪ 
+Special thanks to the open-source community and the Physikalisch-Technische Bundesanstalt (PTB)
+ for the comprehensive DCF77 technical documentation.︎
+📄 License
+This project is released under the MIT License.⁢ Feel free to use,⁮ modify, and share it.‌
